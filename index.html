@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arduino Vocabulary</title>
+
+<style>
+body{
+  font-family:Arial;
+  font-weight: bold;
+  background:#f4f6f9;
+  padding:20px;
+}
+
+/* NAV */
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.nav img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+}
+
+.nav a{
+  text-decoration:none;
+  color:white;
+  background:#0d3b66;
+  padding:8px 15px;
+  border-radius:8px;
+}
+
+
+
+.nav a:hover{
+  background:#f77f00;
+}
+
+h1,h2,.txt,.t{
+  text-align:center;
+  color:#0d3b66;
+}
+
+.word{
+  cursor:pointer;
+  color:#0d3b66;
+  font-weight:bold;
+}
+
+.word:hover,
+.t:hover,
+.txt:hover{
+  font-weight:bold;
+  cursor:pointer;
+  color:#f77f00;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  background:white;
+}
+
+th,td{
+  border:1px solid #ddd;
+  padding:10px;
+  text-align:center;
+}
+
+th{
+  background:#0d3b66;
+  color:white;
+}
+
+tr:nth-child(even){
+  background:#f2f2f2;
+}
+
+/* INTRO + OUTRO */
+.intro, .outro{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin:15px 0;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  text-align:center;
+}
+
+.intro h3, .outro h3{
+  color:#0d3b66;
+
+}
+html{
+  scroll-behavior: smooth;
+}
+#img{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  object-fit:cover;
+  background: transparent;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html">
+    <img src="logo.png" alt="logo">
+  </a>
+  <br><br>
+
+  <a href="#components">Components</a>
+  <a href="#actions">Actions</a>
+  <a href="#sentences">Sentences</a>
+</nav>
+
+<h1 onclick="speakText(this)">🔊 Arduino Vocabulary with Pronunciation</h1>
+
+<p style="text-align:center;">
+Click words or sentences to hear pronunciation.
+</p>
+
+<!-- 🔵 INTRODUCTION -->
+<div  class="intro" onclick="speakText(this)">
+  <h3  class="t"> Introduction</h3>
+  <p class="txt">
+    Welcome to this Arduino vocabulary page. Here you will learn important components, actions, and example sentences used in Arduino projects with clear pronunciation support.
+  </p>
+  <p>
+    مرحباً بك في صفحة مفردات الأردوينو. هنا ستتعلم المكونات الأساسية والأفعال والجمل المستعملة في مشاريع الأردوينو مع دعم النطق.
+  </p>
+</div>
+
+<!-- COMPONENTS -->
+<h2 class="t" id="components" onclick="speakText(this)">Components</h2>
+
+<table>
+<tr>
+<th>English</th>
+<th>Arabic</th>
+<th>Example EN</th>
+<th>Arabic Translation</th>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Breadboard')">Breadboard</td>
+<td>لوحة تجارب</td>
+<td class="word" onclick="speakSentence(this)">This is a breadboard used to build the circuit.</td>
+<td>هذه لوحة تجارب تُستعمل لبناء الدائرة.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Arduino board')">Arduino board</td>
+<td>بطاقة أردوينو</td>
+<td class="word" onclick="speakSentence(this)">The Arduino board controls the system.</td>
+<td>لوحة الأردوينو تتحكم في النظام.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Red LED')">Red LED</td>
+<td>ليد أحمر</td>
+<td class="word" onclick="speakSentence(this)">The red LED turns on when the object is very close.</td>
+<td>يشتغل الليد الأحمر عندما يكون الجسم قريب جداً.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Yellow LED')">Yellow LED</td>
+<td>ليد أصفر</td>
+<td class="word" onclick="speakSentence(this)">The yellow LED turns on at medium distance.</td>
+<td>يشتغل الليد الأصفر عند مسافة متوسطة.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Green LED')">Green LED</td>
+<td>ليد أخضر</td>
+<td class="word" onclick="speakSentence(this)">The green LED turns on when the object is far.</td>
+<td>يشتغل الليد الأخضر عندما يكون الجسم بعيد.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Resistor')">Resistor (220Ω)</td>
+<td>مقاومة</td>
+<td class="word" onclick="speakSentence(this)">We use a 220 ohm resistor to protect the LED.</td>
+<td>نستعمل مقاومة 220 أوم لحماية الليد.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Buzzer')">Buzzer</td>
+<td>مجرسة</td>
+<td class="word" onclick="speakSentence(this)">The buzzer produces sound alerts.</td>
+<td>المجرسة تصدر أصوات تنبيه.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Ultrasonic sensor')">Ultrasonic sensor</td>
+<td>حساس المسافة</td>
+<td class="word" onclick="speakSentence(this)">The ultrasonic sensor measures distance.</td>
+<td>حساس المسافة يقيس المسافة.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Jumper wires')">Jumper wires</td>
+<td>أسلاك الربط</td>
+<td class="word" onclick="speakSentence(this)">Jumper wires connect all components.</td>
+<td>أسلاك الربط تصل جميع المكونات.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('USB cable')">USB cable</td>
+<td>كابل USB</td>
+<td class="word" onclick="speakSentence(this)">The system is powered by a USB cable.</td>
+<td>النظام يعمل عبر كابل USB.</td>
+</tr>
+
+</table>
+
+<!-- ACTIONS -->
+
+<h2 class="t" id="actions" onclick="speakText(this)"> Actions</h2>
+
+<table>
+<tr>
+<th>Verb</th>
+<th>Arabic</th>
+<th>Example EN</th>
+<th>Arabic Translation</th>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Connect')">Connect</td>
+<td>ربط</td>
+<td class="word" onclick="speakSentence(this)">We connect the sensor to Arduino.</td>
+<td>نربط الحساس بالأردوينو.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Measure')">Measure</td>
+<td>قياس</td>
+<td class="word" onclick="speakSentence(this)">The sensor measures distance.</td>
+<td>الحساس يقيس المسافة.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Detect')">Detect</td>
+<td>يكتشف</td>
+<td class="word" onclick="speakSentence(this)">The system detects objects.</td>
+<td>النظام يكتشف الأجسام.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakWord('Control')">Control</td>
+<td>يتحكم</td>
+<td class="word" onclick="speakSentence(this)">Arduino controls the LEDs.</td>
+<td>الأردوينو يتحكم في الليدات.</td>
+</tr>
+
+</table>
+
+<!-- SENTENCES -->
+
+<h2 class="t" id="sentences" onclick="speakText(this)"> Sentences</h2>
+
+<table>
+<tr>
+<th>English</th>
+<th>Arabic</th>
+</tr>
+
+<tr>
+<td class="word" onclick="speakSentence(this)">The system measures distance and reacts using light and sound.</td>
+<td>النظام يقيس المسافة ويتفاعل بالضوء والصوت.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakSentence(this)">LEDs indicate the distance visually.</td>
+<td>الليدات تُظهر المسافة بصرياً.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakSentence(this)">The buzzer changes frequency based on distance.</td>
+<td>المجرسة تغير التردد حسب المسافة.</td>
+</tr>
+
+<tr>
+<td class="word" onclick="speakSentence(this)">The button switches between different modes.</td>
+<td>الزر يبدل بين أوضاع مختلفة.</td>
+</tr>
+
+</table>
+
+<!-- 🔴 OUTRO -->
+<div class="outro" onclick="speakText(this)">
+  <h3  class="t"> Conclusion</h3>
+  <p class="txt">
+    Thank you for using this Arduino vocabulary page. Keep practicing and exploring more electronics projects to improve your skills.
+  </p>
+  <p>
+    شكراً لاستخدامك هذه الصفحة. استمر في التعلم والتدرب على مشاريع الإلكترونيات لتطوير مهاراتك.
+  </p>
+</div>
+
+<script>
+
+function speakWord(text){
+  window.speechSynthesis.cancel();
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+function speakSentence(element){
+  window.speechSynthesis.cancel();
+  let text = element.innerText;
+
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 1.05;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function speakText(el){
+  window.speechSynthesis.cancel();
+  let speech = new SpeechSynthesisUtterance(el.innerText);
+  speech.lang = "en-US";
+  speech.rate = 1;
+  window.speechSynthesis.speak(speech);
+}
+
+window.onload = function () {
+  if (window.location.hash) {
+    const el = document.querySelector(window.location.hash);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+};
+</script>
+
+</body>
+</html>
